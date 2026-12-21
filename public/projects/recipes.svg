@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="780" viewBox="0 0 630 390">
+<rect width="630" height="390" fill="#152433"/>
+<g font-family="monospace" font-size="15" fill="#c5d2e2">
+<rect x="37" y="33" width="556" height="324" rx="12" fill="#0b121d" stroke="#334454"/>
+<path d="M37 88H593" stroke="#334454"/>
+<rect x="56" y="48" width="55" height="26" rx="6" fill="#123838"/>
+<text x="70" y="66" fill="#64e2bd">GET</text>
+<text x="130" y="66">/api/recipes/2</text>
+<text x="515" y="66" fill="#64e2bd">200 OK</text>
+<text x="64" y="120" font-size="12" fill="#8899af">Response   /   JSON</text>
+<text x="64" y="152">{
+<tspan x="90" dy="25" fill="#9bbcff">"id"</tspan>: <tspan fill="#ffc385">2</tspan>,
+<tspan x="90" dy="25" fill="#9bbcff">"title"</tspan>: <tspan fill="#73ddc5">"Chana Masala"</tspan>,
+<tspan x="90" dy="25" fill="#9bbcff">"cuisine"</tspan>: <tspan fill="#73ddc5">"Indian"</tspan>,
+<tspan x="90" dy="25" fill="#9bbcff">"minutes"</tspan>: <tspan fill="#ffc385">35</tspan>,
+<tspan x="90" dy="25" fill="#9bbcff">"servings"</tspan>: <tspan fill="#ffc385">4</tspan>,
+<tspan x="90" dy="25" fill="#9bbcff">"vegetarian"</tspan>: <tspan fill="#d799fc">true</tspan>
+<tspan x="64" dy="25">}</tspan></text>
+</g></svg>

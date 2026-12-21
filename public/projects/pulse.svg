@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="780" viewBox="0 0 630 390">
+<rect width="630" height="390" fill="#0a1c20"/>
+<rect x="35" y="30" width="560" height="330" rx="11" fill="#081315" stroke="#25474a"/>
+<circle cx="58" cy="52" r="5" fill="#fb957c"/><circle cx="76" cy="52" r="5" fill="#fadc8d"/><circle cx="94" cy="52" r="5" fill="#61d7ac"/>
+<path d="M35 73H595M75 161H551M75 201H551M75 241H551M75 281H551" stroke="#203236" stroke-width="1"/>
+<g font-family="monospace" fill="#c1d5d8" font-size="14">
+<text x="280" y="57" fill="#87a8b0">PulseCLI</text>
+<text x="70" y="112" fill="#63e1bc">❯ <tspan fill="#d1e9e8">weekly trends</tspan></text>
+<text x="386" y="112" fill="#9da8ff">● Sleep</text><text x="472" y="112" fill="#6cdeb6">● Energy</text>
+<g stroke-width="16" stroke-dasharray="4 2">
+<path stroke="#9da8ff" d="M96 281v-70m72 70v-86m72 86v-58m72 58v-115m72 115v-103m72 103v-92m72 92v-130"/>
+<path stroke="#6cdeb6" d="M117 281v-52m72 52v-72m72 72v-80m72 80v-101m72 101v-76m72 76v-92m72 92v-115"/>
+</g>
+<text x="93" y="310" fill="#86a4a6">Mon<tspan dx="47">Tue</tspan><tspan dx="47">Wed</tspan><tspan dx="47">Thu</tspan><tspan dx="47">Fri</tspan><tspan dx="47">Sat</tspan><tspan dx="47">Sun</tspan></text>
+</g></svg>

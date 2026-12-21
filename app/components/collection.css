@@ -1,0 +1,433 @@
+.collection {
+  max-width: 1010px;
+  padding-block: clamp(44px, 5vw, 80px) 80px;
+  --muted: #afb7c6;
+  --stroke: #ffffff1c;
+}
+.collection.experience {
+  max-width: 940px;
+}
+.intro {
+  position: relative;
+}
+.route-label,
+.project-heading span,
+.period {
+  font:
+    13px ui-monospace,
+    Menlo,
+    monospace;
+  color: var(--blue);
+}
+.collection h1 {
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 640;
+  line-height: 1.17;
+  letter-spacing: -0.05em;
+  margin: 13px 0 20px;
+}
+.collection h1 span {
+  position: relative;
+}
+.collection h1 svg {
+  position: absolute;
+  width: 100%;
+  color: var(--blue);
+  bottom: -4px;
+  left: 0;
+}
+.intro p {
+  line-height: 1.7;
+  max-width: 540px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.scribble {
+  position: absolute;
+  top: 30%;
+  right: 2%;
+  font:
+    600 24px/1.05 Caveat,
+    cursive;
+  rotate: -6deg;
+  max-width: 140px;
+  text-align: center;
+  color: var(--blue);
+}
+.filters,
+.badges,
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filters {
+  margin: 32px 0 26px;
+}
+.filters button,
+.all-repos a,
+.badges li,
+.flag,
+.milestone-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+}
+.filters button,
+.all-repos a {
+  font-size: 14px;
+  padding: 9px 16px;
+  color: #cad0db;
+  background: #10141a8c;
+  font-weight: 500;
+}
+.filters button span {
+  font:
+    12px ui-monospace,
+    monospace;
+  color: #929fb7;
+}
+.filters button[aria-pressed="true"],
+.filters button:hover,
+.all-repos a:hover {
+  border-color: #9bb5ff88;
+  background: #9bb5ff17;
+  color: #e0e9ff;
+}
+.filters button[aria-pressed="true"] span {
+  color: var(--blue);
+}
+.projects .entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+.project-card,
+.milestone-body {
+  background: #0e1116f5;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  transition:
+    border-color 0.24s,
+    box-shadow 0.24s;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 9px;
+}
+.project-card:hover,
+.project-card:focus-within,
+.milestone-body:hover {
+  border-color: #9bb5ff63;
+  box-shadow: 0 14px 36px #0003;
+}
+.preview {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #191e27;
+}
+.preview img {
+  width: 100%;
+  aspect-ratio: 1260/780;
+  object-fit: cover;
+}
+.flag {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #bdd0ff;
+  color: #122142;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  box-shadow: 0 2px 10px #0002;
+  gap: 6px;
+}
+.flag.progress {
+  background: #ffe2ba;
+  color: #482c15;
+}
+.project-info {
+  padding: 18px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.project-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.collection h2 {
+  font-size: 21px;
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.project-info p,
+.details {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 9px;
+}
+.badges {
+  margin-top: 18px;
+}
+.badges li,
+.milestone-heading > span {
+  padding: 5px 9px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #d1d7e3;
+  background: #ffffff05;
+  border-radius: 6px;
+  gap: 6px;
+}
+.badges svg {
+  color: var(--blue);
+}
+.project-links {
+  gap: 24px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.project-links a,
+.milestone-body a {
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+}
+.project-links a + a,
+.milestone-body a {
+  color: var(--blue);
+}
+.project-links a:hover,
+.milestone-body a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.all-repos {
+  text-align: center;
+  margin-top: 44px;
+}
+.milestone {
+  position: relative;
+  padding-left: 162px;
+  padding-bottom: 24px;
+}
+.period {
+  position: absolute;
+  left: 0;
+  top: 23px;
+  width: 114px;
+  line-height: 1.6;
+  text-wrap: balance;
+  text-align: right;
+  font-size: 12px;
+  color: var(--muted);
+}
+.milestone::before,
+.milestone::after {
+  position: absolute;
+  content: "";
+  left: 135px;
+  top: 30px;
+}
+.milestone::before {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(#9bb5ff80, #9bb5ff33);
+}
+.entries > li:last-child .milestone {
+  padding-bottom: 0;
+}
+.entries > li:last-child .milestone::before {
+  display: none;
+}
+.milestone::after {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #74839e;
+  transform: translate(-45%, -50%);
+  box-shadow: 0 0 0 5px #9bb5ff12;
+}
+.current::after {
+  background: var(--blue);
+  box-shadow:
+    0 0 0 5px #9bb5ff1c,
+    0 0 18px #84aaff;
+}
+.current .period {
+  color: var(--blue);
+}
+.milestone-body {
+  padding: 24px 26px;
+}
+.milestone-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.milestone-heading > span {
+  margin-left: auto;
+  color: #b6bfce;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  color: #c9daff;
+  background: #294888;
+}
+.mark.Programs {
+  background: #462d67;
+  color: #dabaff;
+}
+.mark.Work {
+  background: #164644;
+  color: #a0ece1;
+}
+.milestone-heading p {
+  color: var(--blue);
+  font-size: 14px;
+  margin-top: 4px;
+}
+.location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #aab4c5;
+  font-size: 13px;
+  margin: 10px 0 0 58px;
+}
+.details {
+  list-style: disc;
+  margin: 16px 0 0 58px;
+  padding-left: 18px;
+}
+.details li::marker {
+  color: var(--blue);
+}
+.details li + li {
+  margin-top: 4px;
+}
+.milestone-body .badges,
+.milestone-body a {
+  margin-left: 58px;
+}
+.milestone-body a {
+  margin-top: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entries > li {
+    animation: appear 0.32s ease-out;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  .preview img {
+    transition: transform 0.45s;
+  }
+  .project-card:hover img {
+    transform: scale(1.025);
+  }
+}
+@media (max-width: 800px) {
+  .scribble {
+    display: none;
+  }
+  .projects .entries {
+    gap: 16px;
+  }
+  .milestone {
+    padding-left: 135px;
+  }
+  .period {
+    width: 100px;
+  }
+  .milestone::before,
+  .milestone::after {
+    left: 116px;
+  }
+}
+@media (max-width: 720px) {
+  .projects .entries {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .collection {
+    max-width: 525px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .filters {
+    gap: 6px;
+    margin: 24px 0 20px;
+  }
+  .filters button {
+    font-size: 13px;
+    gap: 5px;
+    padding: 10px 9px;
+  }
+  .milestone {
+    padding-left: 20px;
+  }
+  .period {
+    position: static;
+    text-align: left;
+    margin-bottom: 12px;
+    width: auto;
+  }
+  .milestone::before,
+  .milestone::after {
+    top: 7px;
+    left: 4px;
+  }
+  .milestone-body {
+    padding: 18px;
+  }
+  .milestone-heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .milestone-heading > div:nth-child(2) {
+    flex: 1;
+    min-width: 65%;
+  }
+  .milestone-heading > span {
+    display: none;
+  }
+  .milestone-body :is(.location, .details, .badges, a) {
+    margin-left: 0;
+  }
+  .collection h2 {
+    font-size: 19px;
+  }
+  .mark {
+    width: 34px;
+    height: 34px;
+  }
+  .project-heading span {
+    font-size: 11px;
+  }
+  .project-info {
+    padding-inline: 7px;
+  }
+}
