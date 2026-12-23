@@ -6,6 +6,7 @@ export type Summary = {
   slug: string;
   title: string;
   category: string;
+  tags: string[];
   date: string;
   excerpt: string;
   cover?: string;
@@ -28,6 +29,7 @@ export function posts() {
         slug: file.slice(0, -3),
         title: data.title,
         category: data.category,
+        tags: data.tags ?? [data.category.toLowerCase()],
         date: date.toISOString().slice(0, 10),
         excerpt: data.excerpt ?? content.trim().split("\n")[0],
         cover: data.cover,
@@ -36,11 +38,7 @@ export function posts() {
           Math.ceil(content.trim().split(/\s+/).length / 220),
         ),
       };
-      return [{ summary, content, featured: data.featured === true }];
+      return [{ summary, content }];
     })
-    .sort(
-      (a, b) =>
-        Number(b.featured) - Number(a.featured) ||
-        b.summary.date.localeCompare(a.summary.date),
-    );
+    .sort((a, b) => b.summary.date.localeCompare(a.summary.date));
 }

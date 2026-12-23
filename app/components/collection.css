@@ -1,8 +1,8 @@
 .collection {
   max-width: 1010px;
   padding-block: clamp(44px, 5vw, 80px) 80px;
-  --muted: #afb7c6;
-  --stroke: #ffffff1c;
+  --muted: light-dark(#49556c, #afb7c6);
+  --stroke: light-dark(#182f5526, #ffffff1c);
 }
 .collection.experience {
   max-width: 940px;
@@ -79,22 +79,22 @@
 .all-repos a {
   font-size: 14px;
   padding: 9px 16px;
-  color: #cad0db;
-  background: #10141a8c;
+  color: light-dark(#35435c, #cad0db);
+  background: light-dark(#ffffffa6, #10141a8c);
   font-weight: 500;
 }
 .filters button span {
   font:
     12px ui-monospace,
     monospace;
-  color: #929fb7;
+  color: light-dark(#52617c, #929fb7);
 }
 .filters button[aria-pressed="true"],
 .filters button:hover,
 .all-repos a:hover {
-  border-color: #9bb5ff88;
-  background: #9bb5ff17;
-  color: #e0e9ff;
+  border-color: light-dark(#244fb588, #9bb5ff88);
+  background: light-dark(#e4edff, #9bb5ff17);
+  color: light-dark(#193e93, #e0e9ff);
 }
 .filters button[aria-pressed="true"] span {
   color: var(--blue);
@@ -106,7 +106,7 @@
 }
 .project-card,
 .milestone-body {
-  background: #0e1116f5;
+  background: light-dark(#ffffff, #0e1116f5);
   border: 1px solid var(--stroke);
   border-radius: 16px;
   transition:
@@ -122,14 +122,14 @@
 .project-card:hover,
 .project-card:focus-within,
 .milestone-body:hover {
-  border-color: #9bb5ff63;
-  box-shadow: 0 14px 36px #0003;
+  border-color: light-dark(#244fb566, #9bb5ff63);
+  box-shadow: 0 14px 36px light-dark(#25427a14, #0003);
 }
 .preview {
   position: relative;
   border-radius: 10px;
   overflow: hidden;
-  background: #191e27;
+  background: light-dark(#eaf0fc, #191e27);
 }
 .preview img {
   width: 100%;
@@ -185,8 +185,8 @@
   padding: 5px 9px;
   font-size: 12px;
   line-height: 1.35;
-  color: #d1d7e3;
-  background: #ffffff05;
+  color: light-dark(#35435c, #d1d7e3);
+  background: light-dark(#f4f7fc, #ffffff05);
   border-radius: 6px;
   gap: 6px;
 }
@@ -280,7 +280,7 @@
 }
 .milestone-heading > span {
   margin-left: auto;
-  color: #b6bfce;
+  color: light-dark(#49556c, #b6bfce);
 }
 .mark {
   display: grid;
@@ -309,7 +309,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #aab4c5;
+  color: light-dark(#49556c, #aab4c5);
   font-size: 13px;
   margin: 10px 0 0 58px;
 }

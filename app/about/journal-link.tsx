@@ -5,9 +5,9 @@ import { ArrowRight } from "lucide-react";
 export default function JournalLink() {
   const link = useContext(Actions);
   return link(
-    "Journal",
+    "Blog",
     <>
-      My journal <ArrowRight size={16} />
+      My blog <ArrowRight size={16} />
     </>,
     "journal",
   );

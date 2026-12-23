@@ -2,6 +2,7 @@
 title: Two languages, one phone
 date: 2026-12-21
 category: Personal
+tags: [translation, accessibility, projects]
 cover: /projects/bridge.png
 excerpt: I built Bridge for a family member who speaks Spanish. The most important button turned out to be the one that lets the other person reply.
 ---

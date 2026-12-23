@@ -2,6 +2,7 @@
 title: Turning lecture recordings into flashcards
 date: 2026-12-21
 category: Projects
+tags: [react, ai, projects]
 cover: /projects/recall.png
 excerpt: How our team of four built Recall during the NYC Tech Talent Pipeline residency.
 ---

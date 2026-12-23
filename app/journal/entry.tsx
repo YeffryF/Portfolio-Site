@@ -1,21 +1,26 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import Avatar from "../about/avatar";
 import type { Summary } from "./posts";
+
+function PostDate({ post }: { post: Summary }) {
+  return (
+    <time dateTime={post.date}>
+      {new Date(post.date).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC",
+      })}
+    </time>
+  );
+}
 
 export function Meta({ post }: { post: Summary }) {
   return (
     <div className="post-meta">
-      <span>{post.category}</span> ·{" "}
-      <time dateTime={post.date}>
-        {new Date(post.date).toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-          year: "numeric",
-          timeZone: "UTC",
-        })}
-      </time>{" "}
-      · {post.minutes} min read
+      <span>{post.category}</span> · <PostDate post={post} /> · {post.minutes}{" "}
+      min read
     </div>
   );
 }
@@ -31,31 +36,28 @@ export function Cover({ post }: { post: Summary }) {
     />
   ) : null;
 }
-export function Entry({
-  post,
-  featured = false,
-}: {
-  post: Summary;
-  featured?: boolean;
-}) {
+export function Entry({ post }: { post: Summary }) {
   return (
-    <Link
-      className={featured ? "lead-entry" : "entry"}
-      href={"/journal/" + post.slug}
-    >
-      <Cover post={post} />
-      <div>
-        {featured && <div className="pen">Featured ↘</div>}
-        <Meta post={post} />
+    <Link className="blog-entry" href={"/journal/" + post.slug}>
+      <div className="post-author">
+        <Avatar />
+        <div>
+          Yeffry Fermin
+          <PostDate post={post} />
+        </div>
+      </div>
+      <div className="post-preview">
         <h2>{post.title}</h2>
         <p>{post.excerpt}</p>
-        {featured && (
-          <span className="read">
-            Read the entry <ArrowRight size={16} />
-          </span>
-        )}
+        <div className="post-details">
+          <div>
+            {post.tags.map((tag) => (
+              <span key={tag}>#{tag}</span>
+            ))}
+          </div>
+          <span>{post.minutes} min read</span>
+        </div>
       </div>
-      {!featured && <ArrowRight className="row-arrow" size={18} />}
     </Link>
   );
 }

@@ -45,7 +45,7 @@ export default async function Post({ params }: Props) {
       <article>
         <div className="measure">
           <Link href="/journal" className="back">
-            <ArrowLeft size={15} /> Back to Journal
+            <ArrowLeft size={15} /> Back to blog
           </Link>
           <Meta post={p} />
           <h1>{p.title}</h1>

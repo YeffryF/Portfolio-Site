@@ -2,12 +2,39 @@
 
 :root {
   color-scheme: dark;
-  --blue: #9bb5ff;
-  --edge: #ffffff29;
+  --dialog-muted: light-dark(#49556c, #cbd5e1);
+  --blue: light-dark(#244fb5, #9bb5ff);
+  --edge: light-dark(#182f5533, #ffffff29);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+.header-actions,
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.theme-toggle {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.theme-toggle:hover {
+  background: var(--edge);
+  color: var(--blue);
+}
+.to-dark,
+[data-theme="light"] .to-light {
+  display: none;
+}
+[data-theme="light"] .to-dark {
+  display: block;
 }
 body {
-  background: #080a0c;
-  color: #f1f3f8;
+  background: light-dark(#f7f9fd, #080a0c);
+  color: light-dark(#172137, #f1f3f8);
   font-family: "Inter Variable", sans-serif;
 }
 .shell {
@@ -16,8 +43,16 @@ body {
   isolation: isolate;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 51% 0%, #1b1e22, transparent 61%),
-    radial-gradient(ellipse at 50% 73%, #101922, transparent 57%);
+    radial-gradient(
+      ellipse at 51% 0%,
+      light-dark(#ffffff, #1b1e22),
+      transparent 61%
+    ),
+    radial-gradient(
+      ellipse at 50% 73%,
+      light-dark(#e7efff, #101922),
+      transparent 57%
+    );
 }
 #particles {
   position: absolute;
@@ -30,7 +65,7 @@ body {
   margin: auto;
 }
 header {
-  border-bottom: 1px solid #ffffff19;
+  border-bottom: 1px solid light-dark(#182f5520, #ffffff19);
   position: relative;
   z-index: 2;
 }
@@ -45,7 +80,7 @@ header .wrap {
 }
 .brand span {
   background: var(--blue);
-  color: #0a1020;
+  color: light-dark(#ffffff, #0a1020);
   display: grid;
   place-items: center;
   width: 36px;
@@ -56,7 +91,7 @@ header .wrap {
 nav {
   display: flex;
   gap: 36px;
-  color: #abb1bf;
+  color: light-dark(#49556c, #abb1bf);
 }
 .toggle {
   display: none;
@@ -145,7 +180,7 @@ small {
 .hero section p {
   font-size: 18px;
   line-height: 1.65;
-  color: #abb2bf;
+  color: light-dark(#47546a, #abb2bf);
   margin: 36px 0 40px;
   max-width: 480px;
 }
@@ -156,8 +191,8 @@ small {
   font-weight: 550;
 }
 .primary {
-  background: #eff2f7;
-  color: #090c11;
+  background: light-dark(#172137, #eff2f7);
+  color: light-dark(#ffffff, #090c11);
 }
 .primary:hover {
   background: var(--blue);
@@ -169,7 +204,7 @@ small {
   width: 48px;
   aspect-ratio: 1;
   border-radius: 50%;
-  color: #c2c8d2;
+  color: light-dark(#35435c, #c2c8d2);
 }
 .resume:hover,
 .secondary:hover,
@@ -179,6 +214,9 @@ small {
   translate: 0 -2px;
 }
 .stage {
+  color-scheme: dark;
+  color: #f1f3f8;
+  --blue: #9bb5ff;
   position: relative;
   width: 44%;
   aspect-ratio: 1;
@@ -261,7 +299,7 @@ dialog {
   margin: auto;
   max-width: min(90%, 380px);
   padding: 30px;
-  background: #161a20;
+  background: light-dark(#ffffff, #161a20);
   border: 1px solid var(--edge);
   border-radius: 18px;
   color: inherit;
@@ -292,17 +330,20 @@ dialog::backdrop {
   .toggle {
     display: block;
     order: 3;
-    margin-left: 18px;
+    margin-left: 10px;
+  }
+  .header-actions {
+    margin-left: auto;
+    gap: 4px;
   }
   .resume {
-    margin-left: auto;
     padding: 7px 12px;
   }
   nav {
     display: none;
     position: absolute;
     inset: 100% 0 auto;
-    background: #111419;
+    background: light-dark(#ffffff, #111419);
     padding: 20px 6%;
     box-shadow: 0 20px 30px #0005;
   }
@@ -345,6 +386,11 @@ dialog::backdrop {
     width: 68%;
   }
 }
+@media (max-width: 360px) {
+  .resume svg {
+    display: none;
+  }
+}
 @media (max-width: 510px), (min-width: 761px) and (max-width: 920px) {
   .hero h1 {
     flex-direction: column;
@@ -372,7 +418,11 @@ dialog::backdrop {
 }
 #about {
   padding: clamp(36px, 5vw, 72px) 0;
-  background: radial-gradient(ellipse at 20% 25%, #101927, transparent 50%);
+  background: radial-gradient(
+    ellipse at 20% 25%,
+    light-dark(#eaf0ff, #101927),
+    transparent 50%
+  );
 }
 #about .wrap {
   max-width: 1000px;
@@ -385,7 +435,7 @@ dialog::backdrop {
 }
 .avatar {
   width: 100%;
-  filter: drop-shadow(0 20px 36px #080d1b80);
+  filter: drop-shadow(0 20px 36px light-dark(#25427a24, #080d1b80));
 }
 nav [aria-current] {
   color: var(--blue);
@@ -403,7 +453,7 @@ nav [aria-current] {
 }
 #about p {
   font-size: 15px;
-  color: #b6becc;
+  color: light-dark(#49556c, #b6becc);
   line-height: 1.65;
   margin-top: 8px;
   text-wrap: pretty;
@@ -446,7 +496,7 @@ nav [aria-current] {
   padding: 8px 10px;
   border: 1px solid var(--edge);
   border-radius: 10px;
-  color: #e3e7ef;
+  color: light-dark(#25334a, #e3e7ef);
 }
 #about a svg:last-child {
   opacity: 0.5;

@@ -20,7 +20,7 @@ for (const width of [320, 390, 768, 1440]) {
         .evaluate((el) => el.scrollWidth <= el.clientWidth),
     ).toBe(true);
     if (width < 760) await page.getByRole("button", { name: "Menu" }).click();
-    await page.getByText("Journal", { exact: true }).click();
+    await page.getByText("Blog", { exact: true }).click();
     await expect(page).toHaveURL(/journal$/);
     if (width < 760) await page.getByRole("button", { name: "Menu" }).click();
     await page.getByRole("link", { name: "About" }).click();

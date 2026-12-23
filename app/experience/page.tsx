@@ -55,7 +55,7 @@ function Milestone({ entry }: { entry: Experience }) {
         {entry.technologies && <Badges names={entry.technologies} />}
         {entry.journalUrl && (
           <Link href={entry.journalUrl}>
-            Read journal entry <ArrowUpRight size={14} />
+            Read blog post <ArrowUpRight size={14} />
           </Link>
         )}
       </div>

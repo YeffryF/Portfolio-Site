@@ -1,25 +1,28 @@
+import { useId } from "react";
+
 export default function Avatar() {
+  const id = useId();
   return (
     <svg className="avatar" viewBox="0 0 400 420" aria-hidden="true">
       <defs>
-        <linearGradient id="halo" x2=".8" y2="1">
+        <linearGradient id={id + "-halo"} x2=".8" y2="1">
           <stop stopColor="#c2d6ff" />
           <stop offset="1" stopColor="#506aca" />
         </linearGradient>
-        <linearGradient id="hood" x2=".5" y2="1">
+        <linearGradient id={id + "-hood"} x2=".5" y2="1">
           <stop stopColor="#506493" />
           <stop offset="1" stopColor="#141c35" />
         </linearGradient>
-        <linearGradient id="face" x2=".9" y2=".45">
+        <linearGradient id={id + "-face"} x2=".9" y2=".45">
           <stop stopColor="#b16b51" />
           <stop offset=".62" stopColor="#eaa378" />
           <stop offset="1" stopColor="#ffca9c" />
         </linearGradient>
-        <clipPath id="bust">
+        <clipPath id={id + "-bust"}>
           <path d="M16 0H384V215a184 184 0 0 1-368 0Z" />
         </clipPath>
       </defs>
-      <circle cx="200" cy="215" r="184" fill="url(#halo)" />
+      <circle cx="200" cy="215" r="184" fill={`url(#${id}-halo)`} />
       <circle
         cx="200"
         cy="215"
@@ -29,9 +32,9 @@ export default function Avatar() {
         strokeOpacity=".35"
         strokeDasharray="3 8"
       />
-      <g clipPath="url(#bust)">
+      <g clipPath={`url(#${id}-bust)`}>
         <path
-          fill="url(#hood)"
+          fill={`url(#${id}-hood)`}
           d="M30 415Q31 329 98 312C67 257 125 241 187 244S320 238 299 308Q363 330 374 417Z"
         />
         <path fill="#10172d" d="M108 290Q156 236 286 279L211 354Z" />
@@ -47,7 +50,7 @@ export default function Avatar() {
         <ellipse cx="119" cy="187" rx="25" ry="33" fill="#cf8563" />
         <ellipse cx="290" cy="185" rx="20" ry="30" fill="#f6b687" />
         <path
-          fill="url(#face)"
+          fill={`url(#${id}-face)`}
           d="M123 131Q132 76 219 78Q299 78 290 159L284 216Q275 270 220 277Q167 278 133 223Z"
         />
         <path

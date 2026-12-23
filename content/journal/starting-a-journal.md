@@ -1,8 +1,8 @@
 ---
 title: Why I’m starting this journal
-featured: true
 date: 2026-12-21
 category: College
+tags: [college, personal]
 cover: /journal/evening.svg
 excerpt: I called my first two years of college uneventful. Then I tried to write down what actually happened.
 ---
