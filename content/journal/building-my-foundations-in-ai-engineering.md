@@ -4,7 +4,6 @@ date: 2026-12-22
 category: Learning
 tags: [python, machine-learning, ai-engineering]
 excerpt: "The three books I'm starting with and what I hope to learn from them."
-draft: true
 ---
 
 One project I’d love to try is building a large language model from scratch. I want to see how it works, and that’s what got me interested in picking up Python. I’ll need it to work with PyTorch, so it felt like a good place to start.
