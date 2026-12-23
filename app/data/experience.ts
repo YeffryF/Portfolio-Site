@@ -16,7 +16,6 @@ export const experience: Experience[] = [
     title: "A.S. in Computer Science",
     organization: "Borough of Manhattan Community College, CUNY",
     category: "Education",
-    journalUrl: "/journal/starting-a-journal",
     current: true,
     period: "Aug 2024 – Present",
     location: "New York, NY",
@@ -29,7 +28,6 @@ export const experience: Experience[] = [
     title: "Software Engineering Resident",
     organization: "NYC Tech Talent Pipeline",
     category: "Programs",
-    journalUrl: "/journal/recall",
     period: "Jun 2026 – Aug 2026",
     location: "New York, NY",
     bullets: [

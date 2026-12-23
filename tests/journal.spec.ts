@@ -7,9 +7,10 @@ for (const width of [375, 1280]) {
     await expect(heading).toBeVisible();
     const posts = page.locator("main .blog-entry");
     await expect(posts.first().locator("p")).toBeVisible();
-    const recall = posts.filter({ hasText: "Turning lecture recordings" });
-    await expect(recall).toContainText("#react");
-    await expect(recall).toContainText("min read");
+    const first = posts.first();
+    const title = await first.locator("h2").innerText();
+    await expect(first).toContainText("#");
+    await expect(first).toContainText("min read");
     expect(
       await posts.evaluateAll((cards) =>
         cards.every((card) => card.scrollWidth <= card.clientWidth),
@@ -19,11 +20,9 @@ for (const width of [375, 1280]) {
       .locator("time")
       .evaluateAll((nodes) => nodes.map((node) => node.dateTime));
     expect(dates).toEqual([...dates].sort().reverse());
-    await page
-      .getByRole("link", { name: /Turning lecture recordings/ })
-      .click();
-    await expect(page).toHaveURL(/journal\/recall$/);
-    await expect(page.locator("article h1")).toBeVisible();
+    await first.click();
+    await expect(page).toHaveURL(/journal\/[^/]+$/);
+    await expect(page.locator("article h1")).toHaveText(title);
     await expect(page.locator(".prose h2").first()).toBeVisible();
     await expect(page.locator("canvas")).toHaveCount(0);
     expect(
@@ -31,7 +30,12 @@ for (const width of [375, 1280]) {
         .locator("article")
         .evaluate((el) => el.scrollWidth <= el.clientWidth),
     ).toBe(true);
-    await page.locator("aside a").first().click();
+    if (dates.length > 1) {
+      await page.locator("aside a").first().click();
+      await expect(page.locator("article h1")).not.toHaveText(title);
+    } else {
+      await expect(page.locator("aside")).toHaveCount(0);
+    }
     await page.getByText("Back to blog").click();
     await expect(heading).toBeVisible();
   });
