@@ -220,6 +220,13 @@
   margin: 22px auto;
   border-radius: 12px;
 }
+.prose img[src="/journal/python-crash-course.jpg"],
+.prose img[src="/journal/think-python.jpg"],
+.prose img[src="/journal/statquest-machine-learning.jpg"] {
+  height: clamp(160px, 25vw, 200px);
+  width: auto;
+  border-radius: 5px;
+}
 .reading aside {
   border-top: var(--rule);
   padding-top: 32px;
